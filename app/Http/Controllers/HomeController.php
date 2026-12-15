@@ -49,7 +49,6 @@ class HomeController extends Controller
             'hobbies' => Hobby::hydrate($data['hobbies']),
             'educations' => Education::hydrate($data['educations']),
             'galleries' => $galleries,
-            'featuredGalleries' => $galleries->take(6),
         ]);
     }
 

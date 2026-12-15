@@ -207,10 +207,11 @@ class GalleryControllerTest extends TestCase
             ->assertSee('Photo 7')
             ->assertSee('Photo 1');
 
-        $this->assertSame(
-            6,
-            substr_count($response->getContent(), '<figure class="gallery-item"')
-        );
+        $html = $response->getContent();
+
+        $this->assertSame(7, substr_count($html, '<figure class="gallery-item'));
+        $this->assertSame(6, substr_count($html, '<figure class="gallery-item"'));
+        $this->assertSame(1, substr_count($html, '<figure class="gallery-item is-hidden"'));
     }
 
     public function test_destroy_soft_deletes_and_removes_files(): void

@@ -191,6 +191,165 @@
       );
     }
 
+    /* ── Desktop brand panel (hidden on mobile) ── */
+    .auth-panel { display: none; }
+
+    @media (min-width: 992px) {
+      .auth-wrap {
+        width: 100%;
+        max-width: 1240px;
+        margin: 0 auto;
+        padding: 3.5rem 2.5rem;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 460px;
+        gap: 3rem;
+        align-items: center;
+      }
+
+      .auth-panel {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 2rem;
+        min-height: 580px;
+        padding: 2.25rem 2.5rem 2rem;
+        overflow: hidden;
+        color: var(--bg-main);
+        background-color: var(--text-main);
+        background-image:
+          linear-gradient(rgba(255,255,255,0.07) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255,255,255,0.07) 1px, transparent 1px);
+        background-size: 36px 36px;
+        border: var(--bwl) solid var(--border);
+        box-shadow: 10px 10px 0 var(--neo-cyan);
+        animation: cardReveal 0.55s cubic-bezier(0.22,1,0.36,1) both;
+      }
+
+      .auth-panel::before {
+        content: 'A';
+        position: absolute;
+        right: -0.75rem;
+        bottom: -4.5rem;
+        font-size: 18rem;
+        font-weight: 800;
+        line-height: 1;
+        color: rgba(255,255,255,0.06);
+        pointer-events: none;
+      }
+
+      .panel-head,
+      .panel-body,
+      .panel-foot {
+        position: relative;
+        z-index: 1;
+      }
+
+      .panel-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+      }
+
+      .panel-tag {
+        display: inline-block;
+        padding: 0.4rem 0.75rem;
+        background: var(--neo-cyan);
+        color: #000;
+        border: 2px solid var(--bg-main);
+        font-size: 0.7rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.14em;
+      }
+
+      .barcode-light {
+        background: repeating-linear-gradient(
+          90deg,
+          var(--bg-main) 0 2px, transparent 2px 5px,
+          var(--bg-main) 5px 7px, transparent 7px 12px,
+          var(--bg-main) 12px 13px, transparent 13px 16px,
+          var(--bg-main) 16px 19px, transparent 19px 23px
+        );
+      }
+
+      .panel-kicker {
+        margin-bottom: 1rem;
+        font-size: 0.75rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.18em;
+        color: var(--neo-cyan);
+      }
+
+      .panel-title {
+        margin-bottom: 1.25rem;
+        font-size: clamp(3.4rem, 5.2vw, 4.75rem);
+        font-weight: 800;
+        line-height: 0.9;
+        text-transform: uppercase;
+        letter-spacing: -0.03em;
+        color: var(--bg-main);
+      }
+
+      .panel-hl {
+        display: inline-block;
+        padding: 0 0.35rem;
+        margin-top: 0.35rem;
+        background: var(--neo-yellow);
+        color: #000;
+        border: 3px solid var(--bg-main);
+        box-shadow: 6px 6px 0 var(--neo-orange);
+      }
+
+      .panel-copy {
+        max-width: 34ch;
+        font-size: 0.95rem;
+        line-height: 1.65;
+        color: #E6E6E6;
+      }
+
+      .panel-foot {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        padding-top: 1.25rem;
+        border-top: 2px dashed rgba(255,255,255,0.4);
+        font-size: 0.7rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--bg-main);
+      }
+
+      .panel-security {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .panel-security i {
+        font-size: 1rem;
+        color: var(--neo-cyan);
+      }
+
+      .auth-card {
+        width: 100%;
+        justify-self: end;
+        padding: 2.25rem 2.25rem 2rem;
+      }
+    }
+
+    /* ── Visible keyboard focus ────────────────── */
+    .btn:focus-visible,
+    .eye-btn:focus-visible,
+    .remember input:focus-visible {
+      outline: 3px solid var(--neo-blue);
+      outline-offset: 3px;
+    }
+
     /* ── Title ─────────────────────────────────── */
     .login-title {
       font-size: clamp(2.6rem, 9vw, 3.8rem);
@@ -453,6 +612,30 @@
   </div>
 
   <main class="auth-wrap">
+    <aside class="auth-panel">
+      <div class="panel-head">
+        <span class="panel-tag">Admin Access</span>
+        <div class="barcode barcode-light"></div>
+      </div>
+
+      <div class="panel-body">
+        <p class="panel-kicker">Personal Profile</p>
+        <h2 class="panel-title">
+          Control<br />
+          <span class="panel-hl">Panel</span>
+        </h2>
+        <p class="panel-copy">Masuk untuk mengelola konten dashboard.</p>
+      </div>
+
+      <div class="panel-foot">
+        <span class="panel-security">
+          <i class="bx bx-lock-alt"></i>
+          Two-factor secured
+        </span>
+        <span>&copy; {{ date('Y') }}</span>
+      </div>
+    </aside>
+
     <div class="auth-card">
       <div class="card-accent"></div>
 

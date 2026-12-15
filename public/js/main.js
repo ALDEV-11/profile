@@ -264,7 +264,11 @@ document.addEventListener('DOMContentLoaded', () => {
   const filterButtons = document.querySelectorAll('.gallery-filter-btn');
   const galleryItems = document.querySelectorAll('.gallery-item');
 
+  const INITIAL_GALLERY_COUNT = 6;
+
   function applyGalleryFilter(filter) {
+    let visibleCount = 0;
+
     galleryItems.forEach(item => {
       if (item._hideTimer) {
         clearTimeout(item._hideTimer);
@@ -272,8 +276,14 @@ document.addEventListener('DOMContentLoaded', () => {
       }
 
       const matches = filter === 'all' || item.dataset.category === filter;
+      const withinInitialLimit = filter !== 'all' || visibleCount < INITIAL_GALLERY_COUNT;
+      const shouldShow = matches && withinInitialLimit;
 
-      if (matches) {
+      if (shouldShow) {
+        visibleCount++;
+      }
+
+      if (shouldShow) {
         item.classList.remove('is-hidden');
         item.classList.add('is-fading');
         requestAnimationFrame(() => {

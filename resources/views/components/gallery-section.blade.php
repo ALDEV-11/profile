@@ -26,12 +26,12 @@
 
         {{-- 3. Grid Rapi (Maksimal 6 Item Ditampilkan) --}}
         <div class="gallery-grid" id="galleryGrid">
-            @foreach($galleries->take(6) as $gallery)
+            @foreach($galleries as $gallery)
             @php
                 $catVal = $gallery->category instanceof \BackedEnum ? $gallery->category->value : (string)$gallery->category;
                 $catLabel = $gallery->category instanceof \App\Enums\GalleryCategory ? $gallery->category->label() : Str::headline($catVal);
             @endphp
-            <figure class="gallery-item" data-category="{{ $catVal }}" data-gallery-id="{{ $gallery->id }}">
+            <figure class="gallery-item{{ $loop->index >= 6 ? ' is-hidden' : '' }}" data-category="{{ $catVal }}" data-gallery-id="{{ $gallery->id }}">
                 <div class="gallery-card" 
                     tabindex="0" 
                     role="button"
